@@ -1,0 +1,3333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.5 on win32)" generated="2026-05-15T14:19:44.155101" rpa="false" schemaversion="5">
+<suite id="s1" name="Test" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test">
+<suite id="s1-s1" name="Eight" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\eight.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:44.365584" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:19:44.365342" elapsed="6.546540"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:19:50.915239" elapsed="0.041474"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:19:44.364845" elapsed="6.592353"/>
+</kw>
+<test id="s1-s1-t1" name="Capture Screenshot Of Home Page" line="9">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:19:50.958892" level="INFO">Opening url 'https://the-internet.herokuapp.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:19:50.958550" elapsed="0.280735"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:51.241879" level="INFO">Opening url 'https://the-internet.herokuapp.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:19:51.241462" elapsed="0.276203"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Welcome to the-internet</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:19:51.519804" elapsed="0.016456"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:51.651568" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="homepage.png"&gt;&lt;img src="homepage.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>homepage.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-05-15T14:19:51.537040" elapsed="0.114799"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:19:51.655781" level="INFO">Screenshot captured!</msg>
+<arg>Screenshot captured!</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:19:51.655470" elapsed="0.000353"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:19:50.957483" elapsed="0.700890"/>
+</test>
+<test id="s1-s1-t2" name="Search Using Keyboard Enter Key" line="15">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:19:51.666649" level="INFO">Opening url 'https://the-internet.herokuapp.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:19:51.666215" elapsed="0.575403"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:52.244565" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:19:52.244145" elapsed="0.762092"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:19:53.008964" elapsed="0.028074"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:53.038769" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${USERNAME}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:19:53.038274" elapsed="0.109049"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:53.151241" level="INFO">Sending key(s) ('ENTER',) to id=username element.</msg>
+<msg time="2026-05-15T14:19:53.454263" level="INFO">Pressing special key ENTER to element.</msg>
+<msg time="2026-05-15T14:19:53.454365" level="INFO">Releasing special key ENTER.</msg>
+<arg>id=username</arg>
+<arg>ENTER</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2026-05-15T14:19:53.150352" elapsed="0.317526"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:19:53.470814" level="INFO">Pressed ENTER on username field</msg>
+<arg>Pressed ENTER on username field</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:19:53.470304" elapsed="0.000611"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:19:51.665091" elapsed="1.808266"/>
+</test>
+<test id="s1-s1-t3" name="Hover Over Element" line="22">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:19:53.479772" level="INFO">Opening url 'https://the-internet.herokuapp.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:19:53.479257" elapsed="0.783990"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:54.266005" level="INFO">Opening url 'https://the-internet.herokuapp.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:19:54.265584" elapsed="0.268005"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Welcome to the-internet</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:19:54.536389" elapsed="0.012103"/>
+</kw>
+<kw name="Mouse Over" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:54.549845" level="INFO">Simulating Mouse Over on element 'css=a[href='/login']'.</msg>
+<arg>css=a[href='/login']</arg>
+<doc>Simulates hovering the mouse over the element ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:19:54.549343" elapsed="0.288921"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:19:54.841588" level="INFO">Hovered over login link</msg>
+<arg>Hovered over login link</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:19:54.841212" elapsed="0.000436"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:19:53.478597" elapsed="1.364552"/>
+</test>
+<test id="s1-s1-t4" name="Double Click On Input Field" line="28">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:19:54.850196" level="INFO">Opening url 'https://the-internet.herokuapp.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:19:54.850011" elapsed="0.267360"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:55.120454" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:19:55.119830" elapsed="0.269336"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:19:55.391326" elapsed="0.024201"/>
+</kw>
+<kw name="Double Click Element" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:55.416781" level="INFO">Double clicking element 'id=username'.</msg>
+<arg>id=username</arg>
+<doc>Double clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:19:55.416309" elapsed="0.330331"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:19:55.749452" level="INFO">Double clicked username field</msg>
+<arg>Double clicked username field</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:19:55.748855" elapsed="0.000695"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:19:54.849444" elapsed="0.902806"/>
+</test>
+<test id="s1-s1-t5" name="Capture Screenshot On Login" line="34">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:19:55.757113" level="INFO">Opening url 'https://the-internet.herokuapp.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:19:55.756675" elapsed="0.272545"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:56.032676" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:19:56.032026" elapsed="0.273395"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:56.309219" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${USERNAME}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:19:56.308595" elapsed="0.092803"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:56.404366" level="INFO">Typing text 'SuperSecretPassword!' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:19:56.403874" elapsed="0.101767"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:56.628974" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="before_login.png"&gt;&lt;img src="before_login.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>before_login.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-05-15T14:19:56.507755" elapsed="0.121319"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:56.631788" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:19:56.631154" elapsed="0.635635"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>secure area</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:19:57.269076" elapsed="0.012119"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:57.389827" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="after_login.png"&gt;&lt;img src="after_login.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>after_login.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-05-15T14:19:57.281958" elapsed="0.108001"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:19:57.392055" level="INFO">Screenshots captured before and after login</msg>
+<arg>Screenshots captured before and after login</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:19:57.391678" elapsed="0.000432"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:19:55.755805" elapsed="1.640052"/>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:19:57.404737" elapsed="2.167598"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:19:57.404092" elapsed="2.168478"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:19:44.220780" elapsed="15.351898"/>
+</suite>
+<suite id="s1-s2" name="Eleventh" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\eleventh.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:19:59.618182" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:19:59.617892" elapsed="4.366535"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:20:03.986100" elapsed="0.021518"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:19:59.617348" elapsed="4.390626"/>
+</kw>
+<test id="s1-s2-t1" name="Data Driven Login Test Using CSV" line="14">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2026-05-15T14:20:04.009202" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\sanje\OneDrive\Desktop\rf-practice\testdata\users.csv"&gt;C:\Users\sanje\OneDrive\Desktop\rf-practice\testdata\users.csv&lt;/a&gt;'.</msg>
+<msg time="2026-05-15T14:20:04.010095" level="INFO">${content} = username,password,expected
+tomsmith,SuperSecretPassword!,success
+wronguser,wrongpass,fail
+tomsmith,wrongpass,fail</msg>
+<var>${content}</var>
+<arg>${CSV_FILE}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2026-05-15T14:20:04.008852" elapsed="0.001308"/>
+</kw>
+<kw name="Split To Lines" owner="String">
+<msg time="2026-05-15T14:20:04.013090" level="INFO">4 lines returned.</msg>
+<msg time="2026-05-15T14:20:04.013246" level="INFO">${lines} = ['username,password,expected', 'tomsmith,SuperSecretPassword!,success', 'wronguser,wrongpass,fail', 'tomsmith,wrongpass,fail']</msg>
+<var>${lines}</var>
+<arg>${content}</arg>
+<doc>Splits the given string to lines.</doc>
+<status status="PASS" start="2026-05-15T14:20:04.012601" elapsed="0.000684"/>
+</kw>
+<kw name="Get Slice From List" owner="Collections">
+<msg time="2026-05-15T14:20:04.015999" level="INFO">${lines} = ['tomsmith,SuperSecretPassword!,success', 'wronguser,wrongpass,fail', 'tomsmith,wrongpass,fail']</msg>
+<var>${lines}</var>
+<arg>${lines}</arg>
+<arg>1</arg>
+<doc>Returns a slice of the given list between ``start`` and ``end`` indexes.</doc>
+<status status="PASS" start="2026-05-15T14:20:04.015424" elapsed="0.000662"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Split String" owner="String">
+<msg time="2026-05-15T14:20:04.020879" level="INFO">${columns} = ['tomsmith', 'SuperSecretPassword!', 'success']</msg>
+<var>${columns}</var>
+<arg>${line}</arg>
+<arg>,</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2026-05-15T14:20:04.020141" elapsed="0.000872"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:20:04.024105" level="INFO">${username} = tomsmith</msg>
+<var>${username}</var>
+<arg>${columns}[0]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:20:04.023303" elapsed="0.000873"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:20:04.027167" level="INFO">${password} = SuperSecretPassword!</msg>
+<var>${password}</var>
+<arg>${columns}[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:20:04.026354" elapsed="0.000858"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:20:04.030329" level="INFO">${expected} = success</msg>
+<var>${expected}</var>
+<arg>${columns}[2]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:20:04.029592" elapsed="0.000804"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:04.032710" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:04.032333" elapsed="0.765698"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:20:04.800948" elapsed="0.025195"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:04.827377" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:04.826803" elapsed="0.120685"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:04.951600" level="INFO">Typing text 'SuperSecretPassword!' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:04.950950" elapsed="0.134116"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:05.087105" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:05.086660" elapsed="0.594498"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:20:07.684614" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:20:05.683521" elapsed="2.001307"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:07.705217" level="INFO">Current page contains text 'secure area'.</msg>
+<arg>secure area</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:20:07.687488" elapsed="0.017909"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Page Should Contain</arg>
+<arg>secure area</arg>
+<arg>ELSE</arg>
+<arg>Page Should Contain</arg>
+<arg>invalid</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-15T14:20:07.686312" elapsed="0.020546"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:20:07.707887" level="INFO">User: tomsmith | Expected: success</msg>
+<arg>User: ${username} | Expected: ${expected}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:20:07.707227" elapsed="0.000755"/>
+</kw>
+<var name="${line}">tomsmith,SuperSecretPassword!,success</var>
+<status status="PASS" start="2026-05-15T14:20:04.019735" elapsed="3.690064"/>
+</iter>
+<iter>
+<kw name="Split String" owner="String">
+<msg time="2026-05-15T14:20:07.711404" level="INFO">${columns} = ['wronguser', 'wrongpass', 'fail']</msg>
+<var>${columns}</var>
+<arg>${line}</arg>
+<arg>,</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2026-05-15T14:20:07.710762" elapsed="0.000731"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:20:07.714752" level="INFO">${username} = wronguser</msg>
+<var>${username}</var>
+<arg>${columns}[0]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:20:07.713941" elapsed="0.000883"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:20:07.718225" level="INFO">${password} = wrongpass</msg>
+<var>${password}</var>
+<arg>${columns}[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:20:07.717336" elapsed="0.000968"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:20:07.721726" level="INFO">${expected} = fail</msg>
+<var>${expected}</var>
+<arg>${columns}[2]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:20:07.721009" elapsed="0.000790"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:07.723765" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:07.723504" elapsed="0.269508"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:20:07.994774" elapsed="0.020681"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:08.016295" level="INFO">Typing text 'wronguser' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:08.015933" elapsed="0.094699"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:08.113934" level="INFO">Typing text 'wrongpass' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:08.113342" elapsed="0.079041"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:08.194450" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:08.194118" elapsed="0.083848"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:20:10.282742" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:20:08.281568" elapsed="2.001328"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:10.326482" level="INFO">Current page contains text 'invalid'.</msg>
+<arg>invalid</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:20:10.285546" elapsed="0.041105"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Page Should Contain</arg>
+<arg>secure area</arg>
+<arg>ELSE</arg>
+<arg>Page Should Contain</arg>
+<arg>invalid</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-15T14:20:10.284531" elapsed="0.044103"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:20:10.329552" level="INFO">User: wronguser | Expected: fail</msg>
+<arg>User: ${username} | Expected: ${expected}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:20:10.329040" elapsed="0.000588"/>
+</kw>
+<var name="${line}">wronguser,wrongpass,fail</var>
+<status status="PASS" start="2026-05-15T14:20:07.710333" elapsed="2.621136"/>
+</iter>
+<iter>
+<kw name="Split String" owner="String">
+<msg time="2026-05-15T14:20:10.332822" level="INFO">${columns} = ['tomsmith', 'wrongpass', 'fail']</msg>
+<var>${columns}</var>
+<arg>${line}</arg>
+<arg>,</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2026-05-15T14:20:10.332320" elapsed="0.000562"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:20:10.335556" level="INFO">${username} = tomsmith</msg>
+<var>${username}</var>
+<arg>${columns}[0]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:20:10.334606" elapsed="0.001033"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:20:10.338022" level="INFO">${password} = wrongpass</msg>
+<var>${password}</var>
+<arg>${columns}[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:20:10.337487" elapsed="0.000672"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:20:10.339783" level="INFO">${expected} = fail</msg>
+<var>${expected}</var>
+<arg>${columns}[2]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:20:10.339240" elapsed="0.000602"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:10.341469" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:10.341178" elapsed="0.273574"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:20:10.616917" elapsed="0.019197"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:10.637129" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:10.636659" elapsed="0.142209"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:10.781477" level="INFO">Typing text 'wrongpass' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:10.781012" elapsed="0.124987"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:10.908191" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:10.907762" elapsed="0.100110"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:20:13.010977" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:20:11.009936" elapsed="2.001233"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:13.025877" level="INFO">Current page contains text 'invalid'.</msg>
+<arg>invalid</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:20:13.013815" elapsed="0.012251"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Page Should Contain</arg>
+<arg>secure area</arg>
+<arg>ELSE</arg>
+<arg>Page Should Contain</arg>
+<arg>invalid</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-15T14:20:13.013126" elapsed="0.014574"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:20:13.028618" level="INFO">User: tomsmith | Expected: fail</msg>
+<arg>User: ${username} | Expected: ${expected}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:20:13.028093" elapsed="0.000611"/>
+</kw>
+<var name="${line}">tomsmith,wrongpass,fail</var>
+<status status="PASS" start="2026-05-15T14:20:10.332030" elapsed="2.697993"/>
+</iter>
+<var>${line}</var>
+<value>@{lines}</value>
+<status status="PASS" start="2026-05-15T14:20:04.018927" elapsed="9.011320"/>
+</for>
+<status status="PASS" start="2026-05-15T14:20:04.008200" elapsed="9.022450"/>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:20:13.035193" elapsed="2.280338"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:13.034847" elapsed="2.280908"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:19:59.581162" elapsed="15.734684"/>
+</suite>
+<suite id="s1-s3" name="Fifth" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\fifth.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:15.324831" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:15.324616" elapsed="4.094240"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:20:19.420977" elapsed="0.042859"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:15.324224" elapsed="4.140005"/>
+</kw>
+<test id="s1-s3-t1" name="Full End To End Flow" line="8">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:19.465652" level="INFO">Opening url 'https://the-internet.herokuapp.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:19.465375" elapsed="0.281535"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Welcome to the-internet</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:20:19.749007" elapsed="0.015617"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:19.774118" level="INFO">Page title is 'The Internet'.</msg>
+<arg>The Internet</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2026-05-15T14:20:19.765368" elapsed="0.008910"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:20:19.776204" level="INFO">Home page loaded successfully</msg>
+<arg>Home page loaded successfully</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:20:19.775709" elapsed="0.000566"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:19.778367" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:19.777743" elapsed="0.758270"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:20:20.537805" elapsed="0.024571"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:20.564030" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${USERNAME}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:20.563235" elapsed="0.133304"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:20.699325" level="INFO">Typing text 'SuperSecretPassword!' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:20.698878" elapsed="0.087854"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:20.789437" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:20.789059" elapsed="0.118820"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>You logged into a secure area!</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:20:20.909216" elapsed="0.740498"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:21.660167" level="INFO">Current page contains text 'You logged into a secure area!'.</msg>
+<arg>You logged into a secure area!</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:20:21.650643" elapsed="0.009643"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:20:21.662621" level="INFO">Login successful</msg>
+<arg>Login successful</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:20:21.661983" elapsed="0.000777"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:21.669340" level="INFO">Opening url 'https://the-internet.herokuapp.com/dropdown'</msg>
+<arg>${URL}/dropdown</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:21.669120" elapsed="0.274883"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=dropdown</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:20:21.946690" elapsed="0.035670"/>
+</kw>
+<kw name="Select From List By Value" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:21.983428" level="INFO">Selecting options from selection list 'id=dropdown' by value 1.</msg>
+<arg>id=dropdown</arg>
+<arg>1</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<status status="PASS" start="2026-05-15T14:20:21.983071" elapsed="0.091450"/>
+</kw>
+<kw name="Get Selected List Label" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:22.149724" level="INFO">${selected} = Option 1</msg>
+<var>${selected}</var>
+<arg>id=dropdown</arg>
+<doc>Returns the label of selected option from selection list ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:22.076411" elapsed="0.073383"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${selected}</arg>
+<arg>Option 1</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-05-15T14:20:22.151901" elapsed="0.000363"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:20:22.153442" level="INFO">Dropdown selection verified</msg>
+<arg>Dropdown selection verified</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:20:22.152977" elapsed="0.000668"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:22.156204" level="INFO">Opening url 'https://the-internet.herokuapp.com/infinite_scroll'</msg>
+<arg>${URL}/infinite_scroll</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:22.155991" elapsed="0.501418"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Infinite Scroll</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:20:22.659294" elapsed="0.012004"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:20:24.672270" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:20:22.671743" elapsed="2.000730"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>css=.jscroll-added</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-05-15T14:20:24.674552" elapsed="0.273065"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.jscroll-added</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:20:24.948396" elapsed="0.016842"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:24.975073" level="INFO">Current page contains element 'css=.jscroll-added'.</msg>
+<arg>css=.jscroll-added</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:20:24.965906" elapsed="0.009327"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:20:24.977072" level="INFO">Infinite scroll verified</msg>
+<arg>Infinite scroll verified</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:20:24.976608" elapsed="0.000547"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>All steps passed successfully!</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-15T14:20:24.981141" elapsed="0.000958"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:19.464466" elapsed="5.518153"/>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:20:24.986584" elapsed="2.220809"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:24.986127" elapsed="2.221465"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:15.319915" elapsed="11.887770"/>
+</suite>
+<suite id="s1-s4" name="First" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\first.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:27.215703" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:27.215432" elapsed="4.256746"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:20:31.474629" elapsed="0.031546"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:27.215179" elapsed="4.291478"/>
+</kw>
+<test id="s1-s4-t1" name="Verify Website Opens Successfully" line="8">
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:31.515722" level="INFO">Page title is 'The Internet'.</msg>
+<arg>The Internet</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2026-05-15T14:20:31.507642" elapsed="0.008336"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:31.506900" elapsed="0.011726"/>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:20:31.523802" elapsed="2.157198"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:31.523395" elapsed="2.158277"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:27.210849" elapsed="6.471530"/>
+</suite>
+<suite id="s1-s5" name="Fourth" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\fourth.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:33.690015" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:33.689860" elapsed="4.193732"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:20:37.885136" elapsed="0.036379"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:33.689667" elapsed="4.232235"/>
+</kw>
+<test id="s1-s5-t1" name="Verify Page Title Is Visible" line="9">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:20:37.923386" level="INFO">Opening url 'https://the-internet.herokuapp.com/infinite_scroll'</msg>
+<arg>${URL}/infinite_scroll</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:37.923017" elapsed="0.500001"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Infinite Scroll</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:20:38.425021" elapsed="0.012984"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:38.450528" level="INFO">Current page contains text 'Infinite Scroll'.</msg>
+<arg>Infinite Scroll</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:20:38.438716" elapsed="0.011934"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:37.922112" elapsed="0.529815"/>
+</test>
+<test id="s1-s5-t2" name="Scroll Down And Wait For New Content" line="13">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:20:38.456645" level="INFO">Opening url 'https://the-internet.herokuapp.com/infinite_scroll'</msg>
+<arg>${URL}/infinite_scroll</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:38.456315" elapsed="0.288772"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:20:38.748217" level="INFO">${footer} = css=.jscroll-added</msg>
+<var>${footer}</var>
+<arg>css=.jscroll-added</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:20:38.747269" elapsed="0.001042"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>css=.jscroll-added</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-05-15T14:20:38.750871" elapsed="0.300189"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=.jscroll-added</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:20:39.051740" elapsed="0.019564"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:39.080207" level="INFO">Current page contains element 'css=.jscroll-added'.</msg>
+<arg>css=.jscroll-added</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:20:39.072156" elapsed="0.008216"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:38.455631" elapsed="0.626757"/>
+</test>
+<test id="s1-s5-t3" name="Wait With Sleep And Verify" line="19">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:20:39.090257" level="INFO">Opening url 'https://the-internet.herokuapp.com/infinite_scroll'</msg>
+<arg>${URL}/infinite_scroll</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:39.089825" elapsed="0.282923"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:20:41.376553" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:20:39.375679" elapsed="2.001020"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:41.390537" level="INFO">Current page contains text 'Infinite Scroll'.</msg>
+<arg>Infinite Scroll</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:20:41.378578" elapsed="0.012052"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:20:41.392806" level="INFO">Page loaded successfully after sleep</msg>
+<arg>Page loaded successfully after sleep</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:20:41.392444" elapsed="0.000425"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:39.088760" elapsed="2.306065"/>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:20:41.402304" elapsed="2.183552"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:41.401792" elapsed="2.184375"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:33.686544" elapsed="9.899770"/>
+</suite>
+<suite id="s1-s6" name="Ninth" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\ninth.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:43.597405" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:43.597090" elapsed="4.086232"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:20:47.685417" elapsed="0.027723"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:43.596863" elapsed="4.116851"/>
+</kw>
+<test id="s1-s6-t1" name="Verify Multiple Users Login" line="13">
+<for flavor="IN ZIP">
+<iter>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:47.715753" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:47.715497" elapsed="0.741472"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:20:48.458655" elapsed="0.023700"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:48.482909" elapsed="0.043486"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=password</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:48.526901" elapsed="0.046399"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:48.574184" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:48.573757" elapsed="0.124693"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:48.701334" level="INFO">Typing text 'SuperSecretPassword!' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:48.700825" elapsed="0.096614"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Testing user: ${user} | Expected: ${expected}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-15T14:20:48.799087" elapsed="0.000855"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:48.800872" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:48.800415" elapsed="0.089129"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:20:50.892796" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:20:48.891531" elapsed="2.001501"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:50.911331" level="INFO">Current page contains text 'secure area'.</msg>
+<arg>secure area</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:20:50.895296" elapsed="0.016160"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Page Should Contain</arg>
+<arg>secure area</arg>
+<arg>ELSE</arg>
+<arg>Page Should Contain Element</arg>
+<arg>css=.flash.error</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-15T14:20:50.894816" elapsed="0.018226"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:20:50.913547" level="INFO">User: tomsmith | Expected: success</msg>
+<arg>User: ${user} | Expected: ${expected}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:20:50.913273" elapsed="0.000319"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:50.915276" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:50.914934" elapsed="0.253458"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:20:52.171797" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:20:51.170618" elapsed="1.001472"/>
+</kw>
+<var name="${user}">tomsmith</var>
+<var name="${password}">SuperSecretPassword!</var>
+<var name="${expected}">success</var>
+<status status="PASS" start="2026-05-15T14:20:47.715280" elapsed="4.459752"/>
+</iter>
+<iter>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:52.176192" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:52.175914" elapsed="0.258138"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:20:52.435979" elapsed="0.015893"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:52.452205" elapsed="0.032751"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=password</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:52.485392" elapsed="0.032226"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:52.518314" level="INFO">Typing text 'wronguser' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:52.517993" elapsed="0.083211"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:52.603184" level="INFO">Typing text 'wrongpass' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:52.602732" elapsed="0.081593"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Testing user: ${user} | Expected: ${expected}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-15T14:20:52.686549" elapsed="0.000775"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:52.687715" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:52.687527" elapsed="0.578806"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:20:55.269866" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:20:53.268662" elapsed="2.001380"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:55.285931" level="INFO">Current page contains element 'css=.flash.error'.</msg>
+<arg>css=.flash.error</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:20:55.272882" elapsed="0.013220"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Page Should Contain</arg>
+<arg>secure area</arg>
+<arg>ELSE</arg>
+<arg>Page Should Contain Element</arg>
+<arg>css=.flash.error</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-15T14:20:55.271968" elapsed="0.015744"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:20:55.288697" level="INFO">User: wronguser | Expected: fail</msg>
+<arg>User: ${user} | Expected: ${expected}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:20:55.288148" elapsed="0.000628"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:55.292073" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:55.291569" elapsed="0.268717"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:20:56.563538" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:20:55.562020" elapsed="1.001841"/>
+</kw>
+<var name="${user}">wronguser</var>
+<var name="${password}">wrongpass</var>
+<var name="${expected}">fail</var>
+<status status="PASS" start="2026-05-15T14:20:52.175664" elapsed="4.392229"/>
+</iter>
+<iter>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:56.569567" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:56.568996" elapsed="0.260804"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:20:56.831967" elapsed="0.020441"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:56.852972" elapsed="0.040222"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=password</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:56.894128" elapsed="0.050521"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:56.945540" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:56.945149" elapsed="0.087412"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:57.034339" level="INFO">Typing text 'wrongpass' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:57.033875" elapsed="0.080414"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Testing user: ${user} | Expected: ${expected}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-15T14:20:57.115995" elapsed="0.000898"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:57.117665" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:20:57.117341" elapsed="0.570193"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:20:59.690963" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:20:57.689971" elapsed="2.001201"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:59.705013" level="INFO">Current page contains element 'css=.flash.error'.</msg>
+<arg>css=.flash.error</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:20:59.694039" elapsed="0.011317"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Page Should Contain</arg>
+<arg>secure area</arg>
+<arg>ELSE</arg>
+<arg>Page Should Contain Element</arg>
+<arg>css=.flash.error</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-15T14:20:59.693039" elapsed="0.014331"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:20:59.708482" level="INFO">User: tomsmith | Expected: fail</msg>
+<arg>User: ${user} | Expected: ${expected}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:20:59.707849" elapsed="0.000737"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:20:59.710844" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:20:59.710538" elapsed="0.269695"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:21:00.983316" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:20:59.982271" elapsed="1.001189"/>
+</kw>
+<var name="${user}">tomsmith</var>
+<var name="${password}">wrongpass</var>
+<var name="${expected}">fail</var>
+<status status="PASS" start="2026-05-15T14:20:56.568671" elapsed="4.416206"/>
+</iter>
+<var>${user}</var>
+<var>${password}</var>
+<var>${expected}</var>
+<value>${USERNAMES}</value>
+<value>${PASSWORDS}</value>
+<value>${EXPECTED}</value>
+<status status="PASS" start="2026-05-15T14:20:47.714863" elapsed="13.270340"/>
+</for>
+<status status="PASS" start="2026-05-15T14:20:47.713987" elapsed="13.271827"/>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:21:00.990035" elapsed="2.222429"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:00.989706" elapsed="2.222964"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:20:43.591506" elapsed="19.621258"/>
+</suite>
+<suite id="s1-s7" name="Second" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\second.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:03.220438" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:03.220257" elapsed="4.124980"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:21:07.347797" elapsed="0.044059"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:03.220054" elapsed="4.172201"/>
+</kw>
+<test id="s1-s7-t1" name="Verify Successful Login" line="9">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:21:07.394049" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:07.393576" elapsed="0.751206"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:08.147565" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${USERNAME}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:08.146750" elapsed="0.142815"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:08.291697" level="INFO">Typing text 'SuperSecretPassword!' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:08.291388" elapsed="0.089908"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:08.383750" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:08.383334" elapsed="0.091442"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:08.990607" level="INFO">Current page contains text 'secure area'.</msg>
+<arg>secure area</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:21:08.477388" elapsed="0.513378"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:07.392493" elapsed="1.600296"/>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:21:08.998878" elapsed="2.150633"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:08.998333" elapsed="2.151376"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:03.216386" elapsed="7.933394"/>
+</suite>
+<suite id="s1-s8" name="Seventh" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\seventh.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:11.156174" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:11.155982" elapsed="3.999016"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:21:15.156992" elapsed="0.027181"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:11.155803" elapsed="4.028734"/>
+</kw>
+<test id="s1-s8-t1" name="Capture And Verify Page Title" line="9">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:21:15.185771" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:15.185580" elapsed="0.746549"/>
+</kw>
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:15.938905" level="INFO">${title} = The Internet</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2026-05-15T14:21:15.933821" elapsed="0.005158"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:21:15.941007" level="INFO">Page title is: The Internet</msg>
+<arg>Page title is: ${title}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:21:15.940556" elapsed="0.000512"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>Internet</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-05-15T14:21:15.944057" elapsed="0.000756"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:15.184743" elapsed="0.760425"/>
+</test>
+<test id="s1-s8-t2" name="Capture And Verify Current URL" line="14">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:21:15.953010" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:15.952297" elapsed="0.275022"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:16.237008" level="INFO">${url} = https://the-internet.herokuapp.com/login</msg>
+<var>${url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2026-05-15T14:21:16.229371" elapsed="0.007720"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:21:16.239097" level="INFO">Current URL: https://the-internet.herokuapp.com/login</msg>
+<arg>Current URL: ${url}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:21:16.238588" elapsed="0.000614"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${url}</arg>
+<arg>login</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-05-15T14:21:16.240719" elapsed="0.001018"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:15.951532" elapsed="0.290995"/>
+</test>
+<test id="s1-s8-t3" name="Capture Text After Login" line="19">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:21:16.248652" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:16.248291" elapsed="0.265984"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:16.516739" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${USERNAME}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:16.516274" elapsed="0.117647"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:16.636347" level="INFO">Typing text 'SuperSecretPassword!' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:16.635891" elapsed="0.092033"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:16.730224" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:16.729969" elapsed="0.092481"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:17.365311" level="INFO">${message} = You logged into a secure area!
+×</msg>
+<var>${message}</var>
+<arg>css=.flash.success</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:16.824517" elapsed="0.540887"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:21:17.367819" level="INFO">Success message: You logged into a secure area!
+×</msg>
+<arg>Success message: ${message}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:21:17.367498" elapsed="0.000377"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${message}</arg>
+<arg>You logged into a secure area!</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-05-15T14:21:17.370317" elapsed="0.000380"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:16.247621" elapsed="1.123409"/>
+</test>
+<test id="s1-s8-t4" name="Capture And Verify Input Field Value" line="27">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:21:17.378233" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:17.377946" elapsed="0.268333"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:17.649088" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${USERNAME}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:17.648508" elapsed="0.106779"/>
+</kw>
+<kw name="Get Element Attribute" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:17.780366" level="INFO">${value} = </msg>
+<var>${value}</var>
+<arg>id=username</arg>
+<arg>placeholder</arg>
+<doc>Returns the value of ``attribute`` from the element ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:17.757342" elapsed="0.023117"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:21:17.784106" level="INFO">Placeholder value: </msg>
+<arg>Placeholder value: ${value}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:21:17.783167" elapsed="0.001030"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<msg time="2026-05-15T14:21:17.786952" level="FAIL"> != Username</msg>
+<arg>${value}</arg>
+<arg>Username</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="FAIL" start="2026-05-15T14:21:17.786326" elapsed="0.003073"> != Username</status>
+</kw>
+<status status="FAIL" start="2026-05-15T14:21:17.377205" elapsed="0.413956"> != Username</status>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:21:17.798947" elapsed="2.230004"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:17.798662" elapsed="2.230504"/>
+</kw>
+<status status="FAIL" start="2026-05-15T14:21:11.152837" elapsed="8.876419"/>
+</suite>
+<suite id="s1-s9" name="Sixth" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\sixth.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:20.038201" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:20.037953" elapsed="3.941596"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:21:23.982191" elapsed="0.042625"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:20.037748" elapsed="3.987457"/>
+</kw>
+<test id="s1-s9-t1" name="Verify Page Title Contains Internet" line="9">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:21:24.026934" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:24.026545" elapsed="0.743472"/>
+</kw>
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:24.779616" level="INFO">${title} = The Internet</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2026-05-15T14:21:24.771841" elapsed="0.007863"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>Internet</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-05-15T14:21:24.782003" elapsed="0.001045"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:21:24.784631" level="INFO">Page title is: The Internet</msg>
+<arg>Page title is: ${title}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:21:24.783953" elapsed="0.000814"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:24.025457" elapsed="0.760917"/>
+</test>
+<test id="s1-s9-t2" name="Verify Login Page URL" line="14">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:21:24.793907" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:24.793485" elapsed="0.264266"/>
+</kw>
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:25.068075" level="INFO">${url} = https://the-internet.herokuapp.com/login</msg>
+<var>${url}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.059988" elapsed="0.008154"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${url}</arg>
+<arg>login</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.069912" elapsed="0.001005"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Current URL is: ${url}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.071932" elapsed="0.000980"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:24.792271" elapsed="0.281438"/>
+</test>
+<test id="s1-s9-t3" name="Verify Username Field Exists" line="19">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:21:25.081430" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.081024" elapsed="0.264610"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:25.361913" level="INFO">Current page contains element 'id=username'.</msg>
+<arg>id=username</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.347579" elapsed="0.014493"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:25.376721" level="INFO">Current page contains element 'id=password'.</msg>
+<arg>id=password</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.364058" elapsed="0.012786"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>True</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.378892" elapsed="0.000763"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Login form elements verified</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.380379" elapsed="0.000713"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:25.080410" elapsed="0.301157"/>
+</test>
+<test id="s1-s9-t4" name="Verify Successful Login Title Changes" line="25">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:21:25.387405" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.387025" elapsed="0.265834"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:25.655379" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${USERNAME}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.654734" elapsed="0.130556"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:25.787653" level="INFO">Typing text 'SuperSecretPassword!' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.787289" elapsed="0.090038"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:25.879829" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.879412" elapsed="0.093464"/>
+</kw>
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:26.506062" level="INFO">${title} = The Internet</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2026-05-15T14:21:25.974862" elapsed="0.531282"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>Login Page</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2026-05-15T14:21:26.508503" elapsed="0.000794"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>'${title}' != ''</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-05-15T14:21:26.510124" elapsed="0.000680"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Title after login: ${title}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-15T14:21:26.511435" elapsed="0.000775"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:25.386065" elapsed="1.126724"/>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:21:26.520544" elapsed="2.156116"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:26.520189" elapsed="2.156658"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:20.034966" elapsed="8.641954"/>
+</suite>
+<suite id="s1-s10" name="Tenth" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\tenth.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:28.687185" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:28.686977" elapsed="3.946188"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:21:32.636078" elapsed="0.045600"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:28.686771" elapsed="3.995301"/>
+</kw>
+<test id="s1-s10-t1" name="Verify Valid User Login And Logout" line="33">
+<kw name="Login To Application">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:32.684206" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:32.683936" elapsed="0.740810"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:21:33.426365" elapsed="0.024780"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:33.451962" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:33.451604" elapsed="0.124708"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:33.579493" level="INFO">Typing text 'SuperSecretPassword!' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:33.578902" elapsed="0.116711"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:33.697625" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:33.697160" elapsed="0.108073"/>
+</kw>
+<arg>${USERNAME}</arg>
+<arg>${PASSWORD}</arg>
+<status status="PASS" start="2026-05-15T14:21:32.683381" elapsed="1.123318"/>
+</kw>
+<kw name="Verify Login Success">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>secure area</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:21:33.807763" elapsed="0.512749"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:34.335512" level="INFO">Current page contains text 'secure area'.</msg>
+<arg>secure area</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:21:34.321174" elapsed="0.014584"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:34.449933" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="login_success.png"&gt;&lt;img src="login_success.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>login_success.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-05-15T14:21:34.338133" elapsed="0.111914"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:21:34.451327" level="INFO">Login verified successfully!</msg>
+<arg>Login verified successfully!</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:21:34.451043" elapsed="0.000333"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:33.807230" elapsed="0.645188"/>
+</kw>
+<kw name="Logout From Application">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:34.453630" level="INFO">Clicking element 'css=a[href='/logout']'.</msg>
+<arg>css=a[href='/logout']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:34.453360" elapsed="0.573883"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>You logged out</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:21:35.028477" elapsed="0.016061"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:21:35.045079" level="INFO">Logged out successfully!</msg>
+<arg>Logged out successfully!</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:21:35.044808" elapsed="0.000313"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:34.452977" elapsed="0.593407"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:32.682307" elapsed="2.364496"/>
+</test>
+<test id="s1-s10-t2" name="Verify Invalid User Login" line="38">
+<kw name="Login To Application">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:35.050636" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:35.050399" elapsed="0.263761"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:21:35.316026" elapsed="0.025059"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:35.342426" level="INFO">Typing text 'wronguser' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:35.341687" elapsed="0.087276"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:35.431335" level="INFO">Typing text 'wrongpass' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:35.430769" elapsed="0.098615"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:35.531723" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:35.531413" elapsed="0.105723"/>
+</kw>
+<arg>wronguser</arg>
+<arg>wrongpass</arg>
+<status status="PASS" start="2026-05-15T14:21:35.049925" elapsed="0.589340"/>
+</kw>
+<kw name="Verify Login Failure">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>invalid</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:21:35.640534" elapsed="0.501426"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:36.159192" level="INFO">Current page contains text 'invalid'.</msg>
+<arg>invalid</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:21:36.142592" elapsed="0.016782"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:21:36.161755" level="INFO">Login failure verified!</msg>
+<arg>Login failure verified!</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:21:36.161362" elapsed="0.000446"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:35.639959" elapsed="0.524411"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:35.048982" elapsed="1.116075"/>
+</test>
+<test id="s1-s10-t3" name="Verify Multiple Users Using Custom Keywords" line="42">
+<for flavor="IN ZIP">
+<iter>
+<kw name="Login To Application">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:36.170275" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:36.170147" elapsed="0.259998"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:21:36.432554" elapsed="0.020264"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:36.453856" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:36.453283" elapsed="0.081140"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:36.536678" level="INFO">Typing text 'SuperSecretPassword!' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:36.536232" elapsed="0.088743"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:36.627854" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:36.627427" elapsed="0.574209"/>
+</kw>
+<arg>${user}</arg>
+<arg>${password}</arg>
+<status status="PASS" start="2026-05-15T14:21:36.169911" elapsed="1.033441"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Verify Login Success">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>secure area</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:21:37.206905" elapsed="0.013052"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:37.234990" level="INFO">Current page contains text 'secure area'.</msg>
+<arg>secure area</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:21:37.220453" elapsed="0.014690"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:37.324631" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="login_success.png"&gt;&lt;img src="login_success.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>login_success.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-05-15T14:21:37.236619" elapsed="0.088202"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:21:37.327325" level="INFO">Login verified successfully!</msg>
+<arg>Login verified successfully!</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:21:37.326859" elapsed="0.000536"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:37.206342" elapsed="0.122371"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Verify Login Success</arg>
+<arg>ELSE</arg>
+<arg>Verify Login Failure</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-15T14:21:37.203974" elapsed="0.124971"/>
+</kw>
+<var name="${user}">tomsmith</var>
+<var name="${password}">SuperSecretPassword!</var>
+<var name="${expected}">success</var>
+<status status="PASS" start="2026-05-15T14:21:36.169767" elapsed="1.159336"/>
+</iter>
+<iter>
+<kw name="Login To Application">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:37.330228" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:37.330023" elapsed="0.264635"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:21:37.596481" elapsed="0.021691"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:37.619037" level="INFO">Typing text 'wronguser' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:37.618643" elapsed="0.095187"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:37.716460" level="INFO">Typing text 'wrongpass' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:37.715936" elapsed="0.121862"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:37.839890" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:37.839576" elapsed="0.099102"/>
+</kw>
+<arg>${user}</arg>
+<arg>${password}</arg>
+<status status="PASS" start="2026-05-15T14:21:37.329649" elapsed="0.610789"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Verify Login Failure">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>invalid</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:21:37.942963" elapsed="0.496928"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:38.452213" level="INFO">Current page contains text 'invalid'.</msg>
+<arg>invalid</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:21:38.440401" elapsed="0.012029"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:21:38.455245" level="INFO">Login failure verified!</msg>
+<arg>Login failure verified!</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:21:38.454762" elapsed="0.000572"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:37.942245" elapsed="0.515795"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Verify Login Success</arg>
+<arg>ELSE</arg>
+<arg>Verify Login Failure</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-15T14:21:37.940922" elapsed="0.517562"/>
+</kw>
+<var name="${user}">wronguser</var>
+<var name="${password}">wrongpass</var>
+<var name="${expected}">fail</var>
+<status status="PASS" start="2026-05-15T14:21:37.329398" elapsed="1.129370"/>
+</iter>
+<iter>
+<kw name="Login To Application">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:38.461155" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:38.460714" elapsed="0.260139"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:21:38.723252" elapsed="0.022289"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:38.746508" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:38.746080" elapsed="0.102993"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:38.851409" level="INFO">Typing text 'wrongpass' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${pass}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:38.850917" elapsed="0.099648"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:38.952855" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:38.952433" elapsed="0.098370"/>
+</kw>
+<arg>${user}</arg>
+<arg>${password}</arg>
+<status status="PASS" start="2026-05-15T14:21:38.459792" elapsed="0.592428"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Verify Login Failure">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>invalid</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-05-15T14:21:39.054500" elapsed="0.711163"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:39.777303" level="INFO">Current page contains text 'invalid'.</msg>
+<arg>invalid</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:21:39.766179" elapsed="0.011271"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:21:39.779368" level="INFO">Login failure verified!</msg>
+<arg>Login failure verified!</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:21:39.778946" elapsed="0.000503"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:39.053853" elapsed="0.726797"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Verify Login Success</arg>
+<arg>ELSE</arg>
+<arg>Verify Login Failure</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-15T14:21:39.052686" elapsed="0.728194"/>
+</kw>
+<var name="${user}">tomsmith</var>
+<var name="${password}">wrongpass</var>
+<var name="${expected}">fail</var>
+<status status="PASS" start="2026-05-15T14:21:38.459342" elapsed="1.321699"/>
+</iter>
+<var>${user}</var>
+<var>${password}</var>
+<var>${expected}</var>
+<value>${USERNAMES}</value>
+<value>${PASSWORDS}</value>
+<value>${EXPECTED}</value>
+<status status="PASS" start="2026-05-15T14:21:36.169532" elapsed="3.611684"/>
+</for>
+<status status="PASS" start="2026-05-15T14:21:36.168925" elapsed="3.612739"/>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:21:39.784635" elapsed="2.157575"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:39.784257" elapsed="2.158358"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:28.683832" elapsed="13.259068"/>
+</suite>
+<suite id="s1-s11" name="Third" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\Third.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:41.954085" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:41.953855" elapsed="4.381145"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:21:46.336444" elapsed="0.031471"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:41.953643" elapsed="4.414625"/>
+</kw>
+<test id="s1-s11-t1" name="Select Option One From Dropdown" line="9">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:21:46.369872" level="INFO">Opening url 'https://the-internet.herokuapp.com/dropdown'</msg>
+<arg>${URL}/dropdown</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:46.369516" elapsed="0.283202"/>
+</kw>
+<kw name="Select From List By Value" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:46.655893" level="INFO">Selecting options from selection list 'id=dropdown' by value 1.</msg>
+<arg>id=dropdown</arg>
+<arg>1</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<status status="PASS" start="2026-05-15T14:21:46.655509" elapsed="0.100462"/>
+</kw>
+<kw name="Get Selected List Label" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:46.827969" level="INFO">${selected} = Option 1</msg>
+<var>${selected}</var>
+<arg>id=dropdown</arg>
+<doc>Returns the label of selected option from selection list ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:46.757980" elapsed="0.070088"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${selected}</arg>
+<arg>Option 1</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-05-15T14:21:46.830018" elapsed="0.000778"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:46.368516" elapsed="0.463025"/>
+</test>
+<test id="s1-s11-t2" name="Select Option Two From Dropdown" line="14">
+<kw name="Go To" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-05-15T14:21:46.840795" level="INFO">Opening url 'https://the-internet.herokuapp.com/dropdown'</msg>
+<arg>${URL}/dropdown</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:46.840450" elapsed="0.270947"/>
+</kw>
+<kw name="Select From List By Value" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:47.114738" level="INFO">Selecting options from selection list 'id=dropdown' by value 2.</msg>
+<arg>id=dropdown</arg>
+<arg>2</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<status status="PASS" start="2026-05-15T14:21:47.114183" elapsed="0.093404"/>
+</kw>
+<kw name="Get Selected List Label" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:47.282342" level="INFO">${selected} = Option 2</msg>
+<var>${selected}</var>
+<arg>id=dropdown</arg>
+<doc>Returns the label of selected option from selection list ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:21:47.209310" elapsed="0.073128"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${selected}</arg>
+<arg>Option 2</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-05-15T14:21:47.284151" elapsed="0.000549"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:46.839407" elapsed="0.445722"/>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:21:47.294751" elapsed="2.165281"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:47.294139" elapsed="2.166139"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:41.949528" elapsed="7.510852"/>
+</suite>
+<suite id="s1-s12" name="Twelthexcel" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\twelthexcel.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:49.701819" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:49.701607" elapsed="4.220831"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:21:53.926686" elapsed="0.028973"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:49.701351" elapsed="4.254837"/>
+</kw>
+<test id="s1-s12-t1" name="Data Driven Login Test Using Excel" line="13">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-15T14:21:53.958748" level="FAIL">Evaluating expression "__import__('openpyxl').load_workbook('C:\\Users\\sanje\\OneDrive\\Desktop\\rf-practice\\test/../testdata/users.xlsx')" failed: SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape (&lt;string&gt;, line 1)</msg>
+<var>${wb}</var>
+<arg>__import__('openpyxl').load_workbook('${EXCEL_FILE}')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="FAIL" start="2026-05-15T14:21:53.957571" elapsed="0.001450">Evaluating expression "__import__('openpyxl').load_workbook('C:\\Users\\sanje\\OneDrive\\Desktop\\rf-practice\\test/../testdata/users.xlsx')" failed: SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape (&lt;string&gt;, line 1)</status>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<var>${ws}</var>
+<arg>$wb.active</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.962544" elapsed="0.000305"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<var>${rows}</var>
+<arg>list($ws.iter_rows(min_row=2, values_only=True))</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.964902" elapsed="0.000231"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${username}</var>
+<arg>${row}[0]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.967990" elapsed="0.000166"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${password}</var>
+<arg>${row}[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.968583" elapsed="0.000082"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${expected}</var>
+<arg>${row}[2]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.968945" elapsed="0.012107"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.982015" elapsed="0.000229"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.982788" elapsed="0.000116"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.983255" elapsed="0.000087"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.983625" elapsed="0.000076"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.984005" elapsed="0.000078"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.984440" elapsed="0.000137"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${expected}' == 'success'</arg>
+<arg>Page Should Contain</arg>
+<arg>secure area</arg>
+<arg>ELSE</arg>
+<arg>Page Should Contain</arg>
+<arg>invalid</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.984922" elapsed="0.000104"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>User: ${username} | Expected: ${expected}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-05-15T14:21:53.985324" elapsed="0.000139"/>
+</kw>
+<var name="${row}"/>
+<status status="NOT RUN" start="2026-05-15T14:21:53.967174" elapsed="0.018610"/>
+</iter>
+<var>${row}</var>
+<value>@{rows}</value>
+<status status="NOT RUN" start="2026-05-15T14:21:53.966056" elapsed="0.020228"/>
+</for>
+<status status="FAIL" start="2026-05-15T14:21:53.956453" elapsed="0.031005">Evaluating expression "__import__('openpyxl').load_workbook('C:\\Users\\sanje\\OneDrive\\Desktop\\rf-practice\\test/../testdata/users.xlsx')" failed: SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape (&lt;string&gt;, line 1)</status>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:21:53.994178" elapsed="2.140165"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:53.993663" elapsed="2.140889"/>
+</kw>
+<status status="FAIL" start="2026-05-15T14:21:49.464878" elapsed="6.669764"/>
+</suite>
+<suite id="s1-s13" name="Week4 Excel" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\week4_excel.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:21:56.143077" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-blink-features=AutomationControlled");add_argument("--disable-save-password-bubble");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:21:56.142833" elapsed="4.120888"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-15T14:22:00.265074" elapsed="0.033455"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:56.142580" elapsed="4.156484"/>
+</kw>
+<test id="s1-s13-t1" name="Data Driven Login Test Using Excel" line="12">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:22:00.301827" level="INFO">${filepath} = C:/Users/sanje/OneDrive/Desktop/rf-practice/test/../testdata/users.xlsx</msg>
+<var>${filepath}</var>
+<arg>${EXCEL_FILE.replace('\\', '/')}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:22:00.300550" elapsed="0.001353"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-15T14:22:00.315078" level="INFO">${wb} = &lt;openpyxl.workbook.workbook.Workbook object at 0x00000274541F27B0&gt;</msg>
+<var>${wb}</var>
+<arg>__import__('openpyxl').load_workbook(r'${filepath}')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-15T14:22:00.304267" elapsed="0.010910"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-15T14:22:00.319227" level="INFO">${ws} = &lt;Worksheet "Sheet1"&gt;</msg>
+<var>${ws}</var>
+<arg>$wb.active</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-15T14:22:00.318192" elapsed="0.001117"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-05-15T14:22:00.322017" level="INFO">${rows} = [('tomsmith', 'SuperSecretPassword!', 'success'), ('wronguser', 'wrongpass', 'fail'), ('tomsmith', 'wrongpass', 'fail')]</msg>
+<var>${rows}</var>
+<arg>list($ws.iter_rows(min_row=2, values_only=True))</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-05-15T14:22:00.321309" elapsed="0.000750"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:22:00.326401" level="INFO">${username} = tomsmith</msg>
+<var>${username}</var>
+<arg>${row}[0]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:22:00.325462" elapsed="0.001051"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:22:00.330145" level="INFO">${password} = SuperSecretPassword!</msg>
+<var>${password}</var>
+<arg>${row}[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:22:00.329350" elapsed="0.000860"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:22:00.333258" level="INFO">${expected} = success</msg>
+<var>${expected}</var>
+<arg>${row}[2]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:22:00.332532" elapsed="0.000787"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:00.335643" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:22:00.335317" elapsed="0.731084"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:22:01.068431" elapsed="0.019760"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:01.089979" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:22:01.089098" elapsed="0.134504"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:01.226650" level="INFO">Typing text 'SuperSecretPassword!' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:22:01.225918" elapsed="0.091766"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:01.319732" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:22:01.319296" elapsed="0.580120"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:22:03.902413" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:22:01.901568" elapsed="2.001183"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:03.927382" level="INFO">Current page contains text 'secure area'.</msg>
+<arg>secure area</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:22:03.907494" elapsed="0.020044"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Page Should Contain</arg>
+<arg>secure area</arg>
+<arg>ELSE</arg>
+<arg>Page Should Contain</arg>
+<arg>invalid</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-15T14:22:03.906141" elapsed="0.023545"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:22:03.931174" level="INFO">User: tomsmith | Expected: success</msg>
+<arg>User: ${username} | Expected: ${expected}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:22:03.930507" elapsed="0.000774"/>
+</kw>
+<var name="${row}">('tomsmith', 'SuperSecretPassword!', 'success')</var>
+<status status="PASS" start="2026-05-15T14:22:00.325002" elapsed="3.607699"/>
+</iter>
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:22:03.934263" level="INFO">${username} = wronguser</msg>
+<var>${username}</var>
+<arg>${row}[0]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:22:03.933586" elapsed="0.000753"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:22:03.936964" level="INFO">${password} = wrongpass</msg>
+<var>${password}</var>
+<arg>${row}[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:22:03.936234" elapsed="0.000802"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:22:03.939617" level="INFO">${expected} = fail</msg>
+<var>${expected}</var>
+<arg>${row}[2]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:22:03.938917" elapsed="0.000761"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:03.942027" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:22:03.941696" elapsed="0.263425"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:22:04.207528" elapsed="0.021138"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:04.229679" level="INFO">Typing text 'wronguser' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:22:04.229242" elapsed="0.103969"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:04.335949" level="INFO">Typing text 'wrongpass' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:22:04.335445" elapsed="0.082842"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:04.420920" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:22:04.420479" elapsed="0.081521"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:22:06.504816" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:22:04.503723" elapsed="2.001337"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:06.523321" level="INFO">Current page contains text 'invalid'.</msg>
+<arg>invalid</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:22:06.507740" elapsed="0.015756"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Page Should Contain</arg>
+<arg>secure area</arg>
+<arg>ELSE</arg>
+<arg>Page Should Contain</arg>
+<arg>invalid</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-15T14:22:06.507273" elapsed="0.017695"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:22:06.526439" level="INFO">User: wronguser | Expected: fail</msg>
+<arg>User: ${username} | Expected: ${expected}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:22:06.525480" elapsed="0.001058"/>
+</kw>
+<var name="${row}">('wronguser', 'wrongpass', 'fail')</var>
+<status status="PASS" start="2026-05-15T14:22:03.933208" elapsed="2.594624"/>
+</iter>
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:22:06.529022" level="INFO">${username} = tomsmith</msg>
+<var>${username}</var>
+<arg>${row}[0]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:22:06.528526" elapsed="0.000548"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:22:06.531639" level="INFO">${password} = wrongpass</msg>
+<var>${password}</var>
+<arg>${row}[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:22:06.530876" elapsed="0.000848"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:22:06.534222" level="INFO">${expected} = fail</msg>
+<var>${expected}</var>
+<arg>${row}[2]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:22:06.533685" elapsed="0.000589"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:06.536486" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-15T14:22:06.535901" elapsed="0.263046"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-15T14:22:06.801133" elapsed="0.024859"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:06.826992" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:22:06.826551" elapsed="0.092973"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:06.921744" level="INFO">Typing text 'wrongpass' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:22:06.921233" elapsed="0.083849"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:07.007629" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-15T14:22:07.007139" elapsed="0.096731"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-15T14:22:09.106420" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-15T14:22:07.105308" elapsed="2.001300"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-15T14:22:09.123830" level="INFO">Current page contains text 'invalid'.</msg>
+<arg>invalid</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-15T14:22:09.109225" elapsed="0.014762"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Page Should Contain</arg>
+<arg>secure area</arg>
+<arg>ELSE</arg>
+<arg>Page Should Contain</arg>
+<arg>invalid</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-15T14:22:09.108434" elapsed="0.016990"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:22:09.126670" level="INFO">User: tomsmith | Expected: fail</msg>
+<arg>User: ${username} | Expected: ${expected}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:22:09.125837" elapsed="0.000945"/>
+</kw>
+<var name="${row}">('tomsmith', 'wrongpass', 'fail')</var>
+<status status="PASS" start="2026-05-15T14:22:06.528292" elapsed="2.600178"/>
+</iter>
+<var>${row}</var>
+<value>@{rows}</value>
+<status status="PASS" start="2026-05-15T14:22:00.324301" elapsed="8.804505"/>
+</for>
+<status status="PASS" start="2026-05-15T14:22:00.299473" elapsed="8.829820"/>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-15T14:22:09.133608" elapsed="2.197260"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:22:09.133381" elapsed="2.197669"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:21:56.138201" elapsed="15.192925"/>
+</suite>
+<suite id="s1-s14" name="Week5 Api Testing" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\week5_api_testing.robot">
+<test id="s1-s14-t1" name="GET All Users" line="10">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-15T14:22:11.493564" level="INFO">Creating Session using : alias=mysession, url=https://jsonplaceholder.typicode.com, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>mysession</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-15T14:22:11.493397" elapsed="0.000384"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-05-15T14:22:32.964384" level="INFO">GET Request : url=https://jsonplaceholder.typicode.com/users 
+ path_url=/users 
+ headers={'User-Agent': 'python-requests/2.34.0', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-05-15T14:22:32.964629" level="INFO">GET Response : url=https://jsonplaceholder.typicode.com/users 
+ status=200, reason=OK 
+ headers={'Date': 'Fri, 15 May 2026 08:52:32 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '1847', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'Cache-Control': 'max-age=43200', 'Content-Encoding': 'gzip', 'etag': 'W/"160d-1eMSsxeJRfnVLRBmYJSbCiJZ1qQ"', 'expires': '-1', 'nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'pragma': 'no-cache', 'report-to': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=oggjGsfe0Ff1MAxtlgC%2FDYoOSKo%2FaQGp8NSJ7I0lvrc%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1778760518"}],"max_age":3600}', 'reporting-endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=oggjGsfe0Ff1MAxtlgC%2FDYoOSKo%2FaQGp8NSJ7I0lvrc%3D&amp;sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&amp;ts=1778760518"', 'Server': 'cloudflare', 'vary': 'Origin, Accept-Encoding', 'via': '2.0 heroku-router', 'x-content-type-options': 'nosniff', 'x-powered-by': 'Express', 'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': '999', 'x-ratelimit-reset': '1778760541', 'Age': '17030', 'Accept-Ranges': 'bytes', 'cf-cache-status': 'HIT', 'CF-RAY': '9fc0e838198b5f7c-SIN', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body=[
+  {
+    "id": 1,
+    "name": "Leanne Graham",
+    "username": "Bret",
+    "email": "Sincere@april.biz",
+    "address": {
+      "street": "Kulas Light",
+      "suite": "Apt. 556",
+      "city": "Gwenborough",
+      "zipcode": "92998-3874",
+      "geo": {
+        "lat": "-37.3159",
+        "lng": "81.1496"
+      }
+    },
+    "phone": "1-770-736-8031 x56442",
+    "website": "hildegard.org",
+    "company": {
+      "name": "Romaguera-Crona",
+      "catchPhrase": "Multi-layered client-server neural-net",
+      "bs": "harness real-time e-markets"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Ervin Howell",
+    "username": "Antonette",
+    "email": "Shanna@melissa.tv",
+    "address": {
+      "street": "Victor Plains",
+      "suite": "Suite 879",
+      "city": "Wisokyburgh",
+      "zipcode": "90566-7771",
+      "geo": {
+        "lat": "-43.9509",
+        "lng": "-34.4618"
+      }
+    },
+    "phone": "010-692-6593 x09125",
+    "website": "anastasia.net",
+    "company": {
+      "name": "Deckow-Crist",
+      "catchPhrase": "Proactive didactic contingency",
+      "bs": "synergize scalable supply-chains"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Clementine Bauch",
+    "username": "Samantha",
+    "email": "Nathan@yesenia.net",
+    "address": {
+      "street": "Douglas Extension",
+      "suite": "Suite 847",
+      "city": "McKenziehaven",
+      "zipcode": "59590-4157",
+      "geo": {
+        "lat": "-68.6102",
+        "lng": "-47.0653"
+      }
+    },
+    "phone": "1-463-123-4447",
+    "website": "ramiro.info",
+    "company": {
+      "name": "Romaguera-Jacobson",
+      "catchPhrase": "Face to face bifurcated interface",
+      "bs": "e-enable strategic applications"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Patricia Lebsack",
+    "username": "Karianne",
+    "email": "Julianne.OConner@kory.org",
+    "address": {
+      "street": "Hoeger Mall",
+      "suite": "Apt. 692",
+      "city": "South Elvis",
+      "zipcode": "53919-4257",
+      "geo": {
+        "lat": "29.4572",
+        "lng": "-164.2990"
+      }
+    },
+    "phone": "493-170-9623 x156",
+    "website": "kale.biz",
+    "company": {
+      "name": "Robel-Corkery",
+      "catchPhrase": "Multi-tiered zero tolerance productivity",
+      "bs": "transition cutting-edge web services"
+    }
+  },
+  {
+    "id": 5,
+    "name": "Chelsey Dietrich",
+    "username": "Kamren",
+    "email": "Lucio_Hettinger@annie.ca",
+    "address": {
+      "street": "Skiles Walks",
+      "suite": "Suite 351",
+      "city": "Roscoeview",
+      "zipcode": "33263",
+      "geo": {
+        "lat": "-31.8129",
+        "lng": "62.5342"
+      }
+    },
+    "phone": "(254)954-1289",
+    "website": "demarco.info",
+    "company": {
+      "name": "Keebler LLC",
+      "catchPhrase": "User-centric fault-tolerant solution",
+      "bs": "revolutionize end-to-end systems"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Mrs. Dennis Schulist",
+    "username": "Leopoldo_Corkery",
+    "email": "Karley_Dach@jasper.info",
+    "address": {
+      "street": "Norberto Crossing",
+      "suite": "Apt. 950",
+      "city": "South Christy",
+      "zipcode": "23505-1337",
+      "geo": {
+        "lat": "-71.4197",
+        "lng": "71.7478"
+      }
+    },
+    "phone": "1-477-935-8478 x6430",
+    "website": "ola.org",
+    "company": {
+      "name": "Considine-Lockman",
+      "catchPhrase": "Synchronised bottom-line interface",
+      "bs": "e-enable innovative applications"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Kurtis Weissnat",
+    "username": "Elwyn.Skiles",
+    "email": "Telly.Hoeger@billy.biz",
+    "address": {
+      "street": "Rex Trail",
+      "suite": "Suite 280",
+      "city": "Howemouth",
+      "zipcode": "58804-1099",
+      "geo": {
+        "lat": "24.8918",
+        "lng": "21.8984"
+      }
+    },
+    "phone": "210.067.6132",
+    "website": "elvis.io",
+    "company": {
+      "name": "Johns Group",
+      "catchPhrase": "Configurable multimedia task-force",
+      "bs": "generate enterprise e-tailers"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Nicholas Runolfsdottir V",
+    "username": "Maxime_Nienow",
+    "email": "Sherwood@rosamond.me",
+    "address": {
+      "street": "Ellsworth Summit",
+      "suite": "Suite 729",
+      "city": "Aliyaview",
+      "zipcode": "45169",
+      "geo": {
+        "lat": "-14.3990",
+        "lng": "-120.7677"
+      }
+    },
+    "phone": "586.493.6943 x140",
+    "website": "jacynthe.com",
+    "company": {
+      "name": "Abernathy Group",
+      "catchPhrase": "Implemented secondary concept",
+      "bs": "e-enable extensible e-tailers"
+    }
+  },
+  {
+    "id": 9,
+    "name": "Glenna Reichert",
+    "username": "Delphine",
+    "email": "Chaim_McDermott@dana.io",
+    "address": {
+      "street": "Dayna Park",
+      "suite": "Suite 449",
+      "city": "Bartholomebury",
+      "zipcode": "76495-3109",
+      "geo": {
+        "lat": "24.6463",
+        "lng": "-168.8889"
+      }
+    },
+    "phone": "(775)976-6794 x41206",
+    "website": "conrad.com",
+    "company": {
+      "name": "Yost and Sons",
+      "catchPhrase": "Switchable contextually-based project",
+      "bs": "aggregate real-time technologies"
+    }
+  },
+  {
+    "id": 10,
+    "name": "Clementina DuBuque",
+    "username": "Moriah.Stanton",
+    "email": "Rey.Padberg@karina.biz",
+    "address": {
+      "street": "Kattie Turnpike",
+      "suite": "Suite 198",
+      "city": "Lebsackbury",
+      "zipcode": "31428-2261",
+      "geo": {
+        "lat": "-38.2386",
+        "lng": "57.2232"
+      }
+    },
+    "phone": "024-648-3804",
+    "website": "ambrose.net",
+    "company": {
+      "name": "Hoeger LLC",
+      "catchPhrase": "Centralized empowering task-force",
+      "bs": "target end-to-end models"
+    }
+  }
+] 
+ </msg>
+<msg time="2026-05-15T14:22:32.964814" level="INFO">C:\Users\sanje\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'jsonplaceholder.typicode.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-15T14:22:32.965112" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>mysession</arg>
+<arg>/users</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-15T14:22:11.495360" elapsed="21.469805"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-05-15T14:22:32.966708" elapsed="0.000319"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:22:32.968011" level="INFO">Response status: 200</msg>
+<arg>Response status: ${response.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:22:32.967488" elapsed="0.000572"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:22:32.970058" level="INFO">Response body: [
+  {
+    "id": 1,
+    "name": "Leanne Graham",
+    "username": "Bret",
+    "email": "Sincere@april.biz",
+    "address": {
+      "street": "Kulas Light",
+      "suite": "Apt. 556",
+      "city": "Gwenborough",
+      "zipcode": "92998-3874",
+      "geo": {
+        "lat": "-37.3159",
+        "lng": "81.1496"
+      }
+    },
+    "phone": "1-770-736-8031 x56442",
+    "website": "hildegard.org",
+    "company": {
+      "name": "Romaguera-Crona",
+      "catchPhrase": "Multi-layered client-server neural-net",
+      "bs": "harness real-time e-markets"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Ervin Howell",
+    "username": "Antonette",
+    "email": "Shanna@melissa.tv",
+    "address": {
+      "street": "Victor Plains",
+      "suite": "Suite 879",
+      "city": "Wisokyburgh",
+      "zipcode": "90566-7771",
+      "geo": {
+        "lat": "-43.9509",
+        "lng": "-34.4618"
+      }
+    },
+    "phone": "010-692-6593 x09125",
+    "website": "anastasia.net",
+    "company": {
+      "name": "Deckow-Crist",
+      "catchPhrase": "Proactive didactic contingency",
+      "bs": "synergize scalable supply-chains"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Clementine Bauch",
+    "username": "Samantha",
+    "email": "Nathan@yesenia.net",
+    "address": {
+      "street": "Douglas Extension",
+      "suite": "Suite 847",
+      "city": "McKenziehaven",
+      "zipcode": "59590-4157",
+      "geo": {
+        "lat": "-68.6102",
+        "lng": "-47.0653"
+      }
+    },
+    "phone": "1-463-123-4447",
+    "website": "ramiro.info",
+    "company": {
+      "name": "Romaguera-Jacobson",
+      "catchPhrase": "Face to face bifurcated interface",
+      "bs": "e-enable strategic applications"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Patricia Lebsack",
+    "username": "Karianne",
+    "email": "Julianne.OConner@kory.org",
+    "address": {
+      "street": "Hoeger Mall",
+      "suite": "Apt. 692",
+      "city": "South Elvis",
+      "zipcode": "53919-4257",
+      "geo": {
+        "lat": "29.4572",
+        "lng": "-164.2990"
+      }
+    },
+    "phone": "493-170-9623 x156",
+    "website": "kale.biz",
+    "company": {
+      "name": "Robel-Corkery",
+      "catchPhrase": "Multi-tiered zero tolerance productivity",
+      "bs": "transition cutting-edge web services"
+    }
+  },
+  {
+    "id": 5,
+    "name": "Chelsey Dietrich",
+    "username": "Kamren",
+    "email": "Lucio_Hettinger@annie.ca",
+    "address": {
+      "street": "Skiles Walks",
+      "suite": "Suite 351",
+      "city": "Roscoeview",
+      "zipcode": "33263",
+      "geo": {
+        "lat": "-31.8129",
+        "lng": "62.5342"
+      }
+    },
+    "phone": "(254)954-1289",
+    "website": "demarco.info",
+    "company": {
+      "name": "Keebler LLC",
+      "catchPhrase": "User-centric fault-tolerant solution",
+      "bs": "revolutionize end-to-end systems"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Mrs. Dennis Schulist",
+    "username": "Leopoldo_Corkery",
+    "email": "Karley_Dach@jasper.info",
+    "address": {
+      "street": "Norberto Crossing",
+      "suite": "Apt. 950",
+      "city": "South Christy",
+      "zipcode": "23505-1337",
+      "geo": {
+        "lat": "-71.4197",
+        "lng": "71.7478"
+      }
+    },
+    "phone": "1-477-935-8478 x6430",
+    "website": "ola.org",
+    "company": {
+      "name": "Considine-Lockman",
+      "catchPhrase": "Synchronised bottom-line interface",
+      "bs": "e-enable innovative applications"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Kurtis Weissnat",
+    "username": "Elwyn.Skiles",
+    "email": "Telly.Hoeger@billy.biz",
+    "address": {
+      "street": "Rex Trail",
+      "suite": "Suite 280",
+      "city": "Howemouth",
+      "zipcode": "58804-1099",
+      "geo": {
+        "lat": "24.8918",
+        "lng": "21.8984"
+      }
+    },
+    "phone": "210.067.6132",
+    "website": "elvis.io",
+    "company": {
+      "name": "Johns Group",
+      "catchPhrase": "Configurable multimedia task-force",
+      "bs": "generate enterprise e-tailers"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Nicholas Runolfsdottir V",
+    "username": "Maxime_Nienow",
+    "email": "Sherwood@rosamond.me",
+    "address": {
+      "street": "Ellsworth Summit",
+      "suite": "Suite 729",
+      "city": "Aliyaview",
+      "zipcode": "45169",
+      "geo": {
+        "lat": "-14.3990",
+        "lng": "-120.7677"
+      }
+    },
+    "phone": "586.493.6943 x140",
+    "website": "jacynthe.com",
+    "company": {
+      "name": "Abernathy Group",
+      "catchPhrase": "Implemented secondary concept",
+      "bs": "e-enable extensible e-tailers"
+    }
+  },
+  {
+    "id": 9,
+    "name": "Glenna Reichert",
+    "username": "Delphine",
+    "email": "Chaim_McDermott@dana.io",
+    "address": {
+      "street": "Dayna Park",
+      "suite": "Suite 449",
+      "city": "Bartholomebury",
+      "zipcode": "76495-3109",
+      "geo": {
+        "lat": "24.6463",
+        "lng": "-168.8889"
+      }
+    },
+    "phone": "(775)976-6794 x41206",
+    "website": "conrad.com",
+    "company": {
+      "name": "Yost and Sons",
+      "catchPhrase": "Switchable contextually-based project",
+      "bs": "aggregate real-time technologies"
+    }
+  },
+  {
+    "id": 10,
+    "name": "Clementina DuBuque",
+    "username": "Moriah.Stanton",
+    "email": "Rey.Padberg@karina.biz",
+    "address": {
+      "street": "Kattie Turnpike",
+      "suite": "Suite 198",
+      "city": "Lebsackbury",
+      "zipcode": "31428-2261",
+      "geo": {
+        "lat": "-38.2386",
+        "lng": "57.2232"
+      }
+    },
+    "phone": "024-648-3804",
+    "website": "ambrose.net",
+    "company": {
+      "name": "Hoeger LLC",
+      "catchPhrase": "Centralized empowering task-force",
+      "bs": "target end-to-end models"
+    }
+  }
+]</msg>
+<arg>Response body: ${response.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:22:32.969236" elapsed="0.000966"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:22:11.492942" elapsed="21.479218"/>
+</test>
+<test id="s1-s14-t2" name="GET Single User By ID" line="17">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-15T14:22:32.975371" level="INFO">Creating Session using : alias=mysession, url=https://jsonplaceholder.typicode.com, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>mysession</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-15T14:22:32.975112" elapsed="0.000446"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-05-15T14:22:33.418826" level="INFO">GET Request : url=https://jsonplaceholder.typicode.com/users/1 
+ path_url=/users/1 
+ headers={'User-Agent': 'python-requests/2.34.0', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-05-15T14:22:33.418998" level="INFO">GET Response : url=https://jsonplaceholder.typicode.com/users/1 
+ status=200, reason=OK 
+ headers={'Date': 'Fri, 15 May 2026 08:52:33 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'Cache-Control': 'max-age=43200', 'etag': 'W/"1fd-+2Y3G3w049iSZtw5t1mzSnunngE"', 'expires': '-1', 'nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'pragma': 'no-cache', 'report-to': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=1OABO%2FubGFuBDo2apiynF0rOULQJjobycxtSoyb%2BSrw%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1778704194"}],"max_age":3600}', 'reporting-endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=1OABO%2FubGFuBDo2apiynF0rOULQJjobycxtSoyb%2BSrw%3D&amp;sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&amp;ts=1778704194"', 'Server': 'cloudflare', 'vary': 'Origin, Accept-Encoding', 'via': '2.0 heroku-router', 'x-content-type-options': 'nosniff', 'x-powered-by': 'Express', 'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': '965', 'x-ratelimit-reset': '1778704227', 'Age': '14496', 'cf-cache-status': 'HIT', 'Content-Encoding': 'zstd', 'CF-RAY': '9fc0e83b7d55e189-MRS', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={
+  "id": 1,
+  "name": "Leanne Graham",
+  "username": "Bret",
+  "email": "Sincere@april.biz",
+  "address": {
+    "street": "Kulas Light",
+    "suite": "Apt. 556",
+    "city": "Gwenborough",
+    "zipcode": "92998-3874",
+    "geo": {
+      "lat": "-37.3159",
+      "lng": "81.1496"
+    }
+  },
+  "phone": "1-770-736-8031 x56442",
+  "website": "hildegard.org",
+  "company": {
+    "name": "Romaguera-Crona",
+    "catchPhrase": "Multi-layered client-server neural-net",
+    "bs": "harness real-time e-markets"
+  }
+} 
+ </msg>
+<msg time="2026-05-15T14:22:33.419116" level="INFO">C:\Users\sanje\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'jsonplaceholder.typicode.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-15T14:22:33.419757" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>mysession</arg>
+<arg>/users/1</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-15T14:22:32.976983" elapsed="0.442826"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-05-15T14:22:33.422041" elapsed="0.000298"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:22:33.423463" level="INFO">${body} = {'id': 1, 'name': 'Leanne Graham', 'username': 'Bret', 'email': 'Sincere@april.biz', 'address': {'street': 'Kulas Light', 'suite': 'Apt. 556', 'city': 'Gwenborough', 'zipcode': '92998-3874', 'geo': {'...</msg>
+<var>${body}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:22:33.422950" elapsed="0.000547"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${body}[name]</arg>
+<arg>Leanne Graham</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-05-15T14:22:33.424627" elapsed="0.000442"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:22:33.426179" level="INFO">User name: Leanne Graham</msg>
+<arg>User name: ${body}[name]</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:22:33.425709" elapsed="0.000585"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:22:33.430928" level="INFO">User email: Sincere@april.biz</msg>
+<arg>User email: ${body}[email]</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:22:33.430600" elapsed="0.000371"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:22:32.974436" elapsed="0.457960"/>
+</test>
+<test id="s1-s14-t3" name="POST Create New Post" line="26">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-15T14:22:33.435053" level="INFO">Creating Session using : alias=mysession, url=https://jsonplaceholder.typicode.com, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>mysession</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-15T14:22:33.434886" elapsed="0.000286"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-05-15T14:22:33.436583" level="INFO">${body} = {'title': 'Test Post', 'body': 'This is test body', 'userId': 1}</msg>
+<var>${body}</var>
+<arg>title=Test Post</arg>
+<arg>body=This is test body</arg>
+<arg>userId=${1}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-05-15T14:22:33.436054" elapsed="0.000551"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-05-15T14:22:55.099535" level="INFO">POST Request : url=https://jsonplaceholder.typicode.com/posts 
+ path_url=/posts 
+ headers={'User-Agent': 'python-requests/2.34.0', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '64', 'Content-Type': 'application/json'} 
+ body=b'{"title": "Test Post", "body": "This is test body", "userId": 1}' 
+ </msg>
+<msg time="2026-05-15T14:22:55.099635" level="INFO">POST Response : url=https://jsonplaceholder.typicode.com/posts 
+ status=201, reason=Created 
+ headers={'Date': 'Fri, 15 May 2026 08:52:54 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '85', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'access-control-expose-headers': 'Location', 'Cache-Control': 'no-cache', 'etag': 'W/"55-JF2g3EEbp+3mi9opHSuI+63AS0s"', 'expires': '-1', 'location': 'https://jsonplaceholder.typicode.com/posts/101', 'nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'pragma': 'no-cache', 'report-to': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=4vcDvS%2BEkrHopOw3jqI1W2V4sJTh%2Bvp1boNQE7mnxWQ%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1778835174"}],"max_age":3600}', 'reporting-endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=4vcDvS%2BEkrHopOw3jqI1W2V4sJTh%2Bvp1boNQE7mnxWQ%3D&amp;sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&amp;ts=1778835174"', 'Server': 'cloudflare', 'vary': 'Origin, X-HTTP-Method-Override, Accept-Encoding', 'via': '2.0 heroku-router', 'x-content-type-options': 'nosniff', 'x-powered-by': 'Express', 'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': '999', 'x-ratelimit-reset': '1778835220', 'cf-cache-status': 'DYNAMIC', 'CF-RAY': '9fc0e8c13c9bfd24-SIN', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={
+  "title": "Test Post",
+  "body": "This is test body",
+  "userId": 1,
+  "id": 101
+} 
+ </msg>
+<msg time="2026-05-15T14:22:55.099730" level="INFO">C:\Users\sanje\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'jsonplaceholder.typicode.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-15T14:22:55.100173" level="INFO">${response} = &lt;Response [201]&gt;</msg>
+<var>${response}</var>
+<arg>mysession</arg>
+<arg>/posts</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-15T14:22:33.437748" elapsed="21.662505"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>201</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-05-15T14:22:55.101738" elapsed="0.000237"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:22:55.102787" level="INFO">${res_body} = {'title': 'Test Post', 'body': 'This is test body', 'userId': 1, 'id': 101}</msg>
+<var>${res_body}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:22:55.102279" elapsed="0.000530"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${res_body}[title]</arg>
+<arg>Test Post</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-05-15T14:22:55.103892" elapsed="0.000413"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:22:55.104863" level="INFO">Created post ID: 101</msg>
+<arg>Created post ID: ${res_body}[id]</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:22:55.104610" elapsed="0.000293"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:22:33.434346" elapsed="21.671869"/>
+</test>
+<test id="s1-s14-t4" name="DELETE A Post" line="38">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-15T14:22:55.110511" level="INFO">Creating Session using : alias=mysession, url=https://jsonplaceholder.typicode.com, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>mysession</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-15T14:22:55.110203" elapsed="0.000542"/>
+</kw>
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2026-05-15T14:23:16.788964" level="INFO">DELETE Request : url=https://jsonplaceholder.typicode.com/posts/1 
+ path_url=/posts/1 
+ headers={'User-Agent': 'python-requests/2.34.0', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2026-05-15T14:23:16.789249" level="INFO">DELETE Response : url=https://jsonplaceholder.typicode.com/posts/1 
+ status=200, reason=OK 
+ headers={'Date': 'Fri, 15 May 2026 08:53:16 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '2', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'Cache-Control': 'no-cache', 'etag': 'W/"2-vyGp6PvFo4RvsFtPoIWeCReyIC8"', 'expires': '-1', 'nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'pragma': 'no-cache', 'report-to': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Z6LoxjUHpps98VQscRNQrdgu8Gce5B%2BXRb%2FE50VmE0I%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1778835196"}],"max_age":3600}', 'reporting-endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=Z6LoxjUHpps98VQscRNQrdgu8Gce5B%2BXRb%2FE50VmE0I%3D&amp;sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&amp;ts=1778835196"', 'Server': 'cloudflare', 'vary': 'Origin, Accept-Encoding', 'via': '2.0 heroku-router', 'x-content-type-options': 'nosniff', 'x-powered-by': 'Express', 'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': '998', 'x-ratelimit-reset': '1778835220', 'cf-cache-status': 'DYNAMIC', 'CF-RAY': '9fc0e9489a529d6f-SIN', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={} 
+ </msg>
+<msg time="2026-05-15T14:23:16.789413" level="INFO">C:\Users\sanje\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'jsonplaceholder.typicode.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-15T14:23:16.790127" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>mysession</arg>
+<arg>/posts/1</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-15T14:22:55.112080" elapsed="21.678182"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-05-15T14:23:16.792944" elapsed="0.000514"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:23:16.794543" level="INFO">Delete successful!</msg>
+<arg>Delete successful!</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:23:16.794196" elapsed="0.000400"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:22:55.109372" elapsed="21.686476"/>
+</test>
+<test id="s1-s14-t5" name="Verify Response Headers" line="44">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-05-15T14:23:16.799447" level="INFO">Creating Session using : alias=mysession, url=https://jsonplaceholder.typicode.com, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>mysession</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-05-15T14:23:16.799050" elapsed="0.000545"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-05-15T14:23:38.246481" level="INFO">GET Request : url=https://jsonplaceholder.typicode.com/users/1 
+ path_url=/users/1 
+ headers={'User-Agent': 'python-requests/2.34.0', 'Accept-Encoding': 'gzip, deflate, zstd', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-05-15T14:23:38.246700" level="INFO">GET Response : url=https://jsonplaceholder.typicode.com/users/1 
+ status=200, reason=OK 
+ headers={'Date': 'Fri, 15 May 2026 08:53:37 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'access-control-allow-credentials': 'true', 'Cache-Control': 'max-age=43200', 'etag': 'W/"1fd-+2Y3G3w049iSZtw5t1mzSnunngE"', 'expires': '-1', 'nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'pragma': 'no-cache', 'report-to': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=7ZcH%2BuYDGNn0yC67Sn%2Blw5rLRkyV8yroxiKa0qxo2NI%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1778586538"}],"max_age":3600}', 'reporting-endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=7ZcH%2BuYDGNn0yC67Sn%2Blw5rLRkyV8yroxiKa0qxo2NI%3D&amp;sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&amp;ts=1778586538"', 'Server': 'cloudflare', 'vary': 'Origin, Accept-Encoding', 'via': '2.0 heroku-router', 'x-content-type-options': 'nosniff', 'x-powered-by': 'Express', 'x-ratelimit-limit': '1000', 'x-ratelimit-remaining': '968', 'x-ratelimit-reset': '1778586558', 'Age': '18176', 'cf-cache-status': 'HIT', 'Content-Encoding': 'zstd', 'CF-RAY': '9fc0e9d0283ffd96-SIN', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={
+  "id": 1,
+  "name": "Leanne Graham",
+  "username": "Bret",
+  "email": "Sincere@april.biz",
+  "address": {
+    "street": "Kulas Light",
+    "suite": "Apt. 556",
+    "city": "Gwenborough",
+    "zipcode": "92998-3874",
+    "geo": {
+      "lat": "-37.3159",
+      "lng": "81.1496"
+    }
+  },
+  "phone": "1-770-736-8031 x56442",
+  "website": "hildegard.org",
+  "company": {
+    "name": "Romaguera-Crona",
+    "catchPhrase": "Multi-layered client-server neural-net",
+    "bs": "harness real-time e-markets"
+  }
+} 
+ </msg>
+<msg time="2026-05-15T14:23:38.246825" level="INFO">C:\Users\sanje\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\connectionpool.py:1110: InsecureRequestWarning: Unverified HTTPS request is being made to host 'jsonplaceholder.typicode.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-05-15T14:23:38.247612" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>mysession</arg>
+<arg>/users/1</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-05-15T14:23:16.801391" elapsed="21.446308"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-05-15T14:23:38.250620" level="INFO">${content_type} = application/json; charset=utf-8</msg>
+<var>${content_type}</var>
+<arg>${response.headers}[Content-Type]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-05-15T14:23:38.249929" elapsed="0.000723"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${content_type}</arg>
+<arg>application/json</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-05-15T14:23:38.251680" elapsed="0.000346"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-15T14:23:38.252744" level="INFO">Content-Type: application/json; charset=utf-8</msg>
+<arg>Content-Type: ${content_type}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-15T14:23:38.252409" elapsed="0.000392"/>
+</kw>
+<status status="PASS" start="2026-05-15T14:23:16.798181" elapsed="21.456073"/>
+</test>
+<status status="PASS" start="2026-05-15T14:22:11.334904" elapsed="86.922453"/>
+</suite>
+<status status="FAIL" start="2026-05-15T14:19:44.203369" elapsed="234.063815"/>
+</suite>
+<statistics>
+<total>
+<stat pass="31" fail="2" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test" id="s1" pass="31" fail="2" skip="0">Test</stat>
+<stat name="Eight" id="s1-s1" pass="5" fail="0" skip="0">Test.Eight</stat>
+<stat name="Eleventh" id="s1-s2" pass="1" fail="0" skip="0">Test.Eleventh</stat>
+<stat name="Fifth" id="s1-s3" pass="1" fail="0" skip="0">Test.Fifth</stat>
+<stat name="First" id="s1-s4" pass="1" fail="0" skip="0">Test.First</stat>
+<stat name="Fourth" id="s1-s5" pass="3" fail="0" skip="0">Test.Fourth</stat>
+<stat name="Ninth" id="s1-s6" pass="1" fail="0" skip="0">Test.Ninth</stat>
+<stat name="Second" id="s1-s7" pass="1" fail="0" skip="0">Test.Second</stat>
+<stat name="Seventh" id="s1-s8" pass="3" fail="1" skip="0">Test.Seventh</stat>
+<stat name="Sixth" id="s1-s9" pass="4" fail="0" skip="0">Test.Sixth</stat>
+<stat name="Tenth" id="s1-s10" pass="3" fail="0" skip="0">Test.Tenth</stat>
+<stat name="Third" id="s1-s11" pass="2" fail="0" skip="0">Test.Third</stat>
+<stat name="Twelthexcel" id="s1-s12" pass="0" fail="1" skip="0">Test.Twelthexcel</stat>
+<stat name="Week4 Excel" id="s1-s13" pass="1" fail="0" skip="0">Test.Week4 Excel</stat>
+<stat name="Week5 Api Testing" id="s1-s14" pass="5" fail="0" skip="0">Test.Week5 Api Testing</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

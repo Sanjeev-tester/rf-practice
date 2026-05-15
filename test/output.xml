@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.5 on win32)" generated="2026-05-14T12:11:44.871583" rpa="false" schemaversion="5">
+<suite id="s1" name="Ninth" source="C:\Users\sanje\OneDrive\Desktop\rf-practice\test\ninth.robot">
+<kw name="Open Application" owner="common" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-14T12:11:45.005365" level="INFO">Opening browser 'chrome' to base url 'https://the-internet.herokuapp.com'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=add_argument("--disable-features=PasswordLeakDetection,PasswordManager");add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False})</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-14T12:11:45.005149" elapsed="4.009751"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-14T12:11:49.015233" elapsed="0.032074"/>
+</kw>
+<status status="PASS" start="2026-05-14T12:11:45.004700" elapsed="4.042852"/>
+</kw>
+<test id="s1-t1" name="Verify Multiple Users Login" line="13">
+<for flavor="IN ZIP">
+<iter>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-14T12:11:49.049301" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-14T12:11:49.049078" elapsed="0.517217"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-14T12:11:49.566607" elapsed="0.025812"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T12:11:49.592681" elapsed="0.050817"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=password</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T12:11:49.643754" elapsed="0.029462"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-14T12:11:49.673962" level="INFO">Typing text 'tomsmith' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T12:11:49.673489" elapsed="0.083640"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-14T12:11:49.757856" level="INFO">Typing text 'SuperSecretPassword!' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T12:11:49.757447" elapsed="0.084377"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Testing user: ${user} | Expected: ${expected}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-14T12:11:49.842166" elapsed="0.000933"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-14T12:11:49.843608" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T12:11:49.843341" elapsed="0.104383"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-14T12:11:51.949560" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-14T12:11:49.948222" elapsed="2.001431"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-14T12:11:51.975469" level="INFO">Current page contains text 'secure area'.</msg>
+<arg>secure area</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-14T12:11:51.950621" elapsed="0.024926"/>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Page Should Contain</arg>
+<arg>secure area</arg>
+<arg>ELSE</arg>
+<arg>Page Should Contain Element</arg>
+<arg>css=.flash.error</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-05-14T12:11:51.949807" elapsed="0.025800"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-14T12:11:51.975957" level="INFO">User: tomsmith | Expected: success</msg>
+<arg>User: ${user} | Expected: ${expected}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-14T12:11:51.975716" elapsed="0.000272"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-14T12:11:51.976137" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-14T12:11:51.976060" elapsed="0.252153"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-14T12:11:53.229563" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-14T12:11:52.228544" elapsed="1.001369"/>
+</kw>
+<var name="${user}">tomsmith</var>
+<var name="${password}">SuperSecretPassword!</var>
+<var name="${expected}">success</var>
+<status status="PASS" start="2026-05-14T12:11:49.048907" elapsed="4.181241"/>
+</iter>
+<iter>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-14T12:11:53.231813" level="INFO">Opening url 'https://the-internet.herokuapp.com/login'</msg>
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-14T12:11:53.231331" elapsed="0.262491"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-05-14T12:11:53.494085" elapsed="0.017827"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=username</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T12:11:53.512392" elapsed="0.032711"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id=password</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T12:11:53.545483" elapsed="0.028335"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-14T12:11:53.574366" level="INFO">Typing text 'wronguser' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${user}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T12:11:53.574044" elapsed="0.056638"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-05-14T12:11:53.631277" level="INFO">Typing text 'wrongpass' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T12:11:53.630941" elapsed="0.064529"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Testing user: ${user} | Expected: ${expected}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-05-14T12:11:53.695727" elapsed="0.000688"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-05-14T12:11:53.696674" level="INFO">Clicking button 'css=button[type='submit']'.</msg>
+<arg>css=button[type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-05-14T12:11:53.696526" elapsed="0.077500"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-05-14T12:11:55.774969" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-05-14T12:11:53.774268" elapsed="2.000876"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-05-14T12:11:55.877510" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-26.png"&gt;&lt;img src="selenium-screenshot-26.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-05-14T12:11:55.877684" level="FAIL">Page should have contained element 'css=.flash.error' but did not.</msg>
+<arg>css=.flash.error</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="FAIL" start="2026-05-14T12:11:55.776147" elapsed="0.105132">Page should have contained element 'css=.flash.error' but did not.</status>
+</kw>
+<arg>'${expected}' == 'success'</arg>
+<arg>Page Should Contain</arg>
+<arg>secure area</arg>
+<arg>ELSE</arg>
+<arg>Page Should Contain Element</arg>
+<arg>css=.flash.error</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="FAIL" start="2026-05-14T12:11:55.775421" elapsed="0.106137">Page should have contained element 'css=.flash.error' but did not.</status>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>User: ${user} | Expected: ${expected}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-05-14T12:11:55.881988" elapsed="0.000095"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<arg>${URL}/login</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="NOT RUN" start="2026-05-14T12:11:55.882359" elapsed="0.000075"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-05-14T12:11:55.882692" elapsed="0.000071"/>
+</kw>
+<var name="${user}">wronguser</var>
+<var name="${password}">wrongpass</var>
+<var name="${expected}">fail</var>
+<status status="FAIL" start="2026-05-14T12:11:53.230910" elapsed="2.652068">Page should have contained element 'css=.flash.error' but did not.</status>
+</iter>
+<var>${user}</var>
+<var>${password}</var>
+<var>${expected}</var>
+<value>${USERNAMES}</value>
+<value>${PASSWORDS}</value>
+<value>${EXPECTED}</value>
+<status status="FAIL" start="2026-05-14T12:11:49.048442" elapsed="6.834843">Page should have contained element 'css=.flash.error' but did not.</status>
+</for>
+<status status="FAIL" start="2026-05-14T12:11:49.047698" elapsed="6.836549">Page should have contained element 'css=.flash.error' but did not.</status>
+</test>
+<kw name="Close Application" owner="common" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-14T12:11:55.886172" elapsed="2.169382"/>
+</kw>
+<status status="PASS" start="2026-05-14T12:11:55.885956" elapsed="2.170381"/>
+</kw>
+<status status="FAIL" start="2026-05-14T12:11:44.872847" elapsed="13.183568"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Ninth" id="s1" pass="0" fail="1" skip="0">Ninth</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

@@ -1,0 +1,38 @@
+services:
+  healenium:
+    image: healenium/hlm-backend:3.4.4
+    restart: always
+    ports:
+      - "7878:7878"
+      - "8080:8080"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=healenium
+      - DB_USER=healenium_user
+      - DB_PASSWORD=healenium_pass
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      - POSTGRES_DB=healenium
+      - POSTGRES_USER=healenium_user
+      - POSTGRES_PASSWORD=healenium_pass
+    volumes:
+      - healenium_data:/var/lib/postgresql/data
+
+  selenoid:
+    image: healenium/hlm-proxy:3.4.4
+    restart: always
+    ports:
+      - "8085:8085"
+    environment:
+      - HEALENIUM_BACKEND_URL=http://healenium:7878
+    depends_on:
+      - healenium
+
+volumes:
+  healenium_data:
